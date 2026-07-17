@@ -3,9 +3,11 @@ import { ArrowUpRight } from 'lucide-react';
 
 interface HeaderProps {
   activeSection: string;
+  theme: string;
+  setTheme: (theme: string) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ activeSection }) => {
+export const Header: React.FC<HeaderProps> = ({ activeSection, theme, setTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -75,6 +77,28 @@ export const Header: React.FC<HeaderProps> = ({ activeSection }) => {
             >
               Contact
             </a>
+            {/* Theme Picker */}
+            <div className="theme-picker">
+              <button 
+                className={`theme-chip cyber ${theme === 'cyber' ? 'active' : ''}`} 
+                onClick={() => setTheme('cyber')}
+                title="Cyber Theme (Default)"
+                aria-label="Switch to Cyber Theme"
+              />
+              <button 
+                className={`theme-chip pipeline ${theme === 'pipeline' ? 'active' : ''}`} 
+                onClick={() => setTheme('pipeline')}
+                title="Pipeline Theme (Mint & Copper)"
+                aria-label="Switch to Pipeline Theme"
+              />
+              <button 
+                className={`theme-chip hybrid ${theme === 'hybrid' ? 'active' : ''}`} 
+                onClick={() => setTheme('hybrid')}
+                title="Hybrid Theme (Purple & Mint)"
+                aria-label="Switch to Hybrid Theme"
+              />
+            </div>
+
             <a
               href="#contact"
               className="cta-button"
@@ -128,6 +152,31 @@ export const Header: React.FC<HeaderProps> = ({ activeSection }) => {
         >
           Build with Us <ArrowUpRight size={16} />
         </a>
+
+        {/* Mobile Theme Selector */}
+        <div className="mobile-theme-selector">
+          <span className="mobile-theme-title">Theme Option</span>
+          <div className="mobile-theme-options">
+            <button 
+              className={`mobile-theme-btn ${theme === 'cyber' ? 'active' : ''}`} 
+              onClick={() => setTheme('cyber')}
+            >
+              Cyber
+            </button>
+            <button 
+              className={`mobile-theme-btn ${theme === 'pipeline' ? 'active' : ''}`} 
+              onClick={() => setTheme('pipeline')}
+            >
+              Pipeline
+            </button>
+            <button 
+              className={`mobile-theme-btn ${theme === 'hybrid' ? 'active' : ''}`} 
+              onClick={() => setTheme('hybrid')}
+            >
+              Hybrid
+            </button>
+          </div>
+        </div>
       </div>
     </>
   );

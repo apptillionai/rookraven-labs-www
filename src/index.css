@@ -1,11 +1,57 @@
 /* Modern CSS Custom Properties - Design Tokens */
-:root {
+:root, [data-theme="pipeline"] {
+  /* Colors */
+  --bg-primary: #06090b;
+  --bg-secondary: #10161a;
+  --bg-card: rgba(23, 33, 39, 0.5);
+  --bg-card-hover: rgba(29, 41, 47, 0.7);
+  --bg-input: rgba(16, 22, 26, 0.8);
+  --bg-header: rgba(6, 9, 11, 0.7);
+  
+  --accent-purple: #66d9ad; /* Map Mint green to primary accent */
+  --accent-purple-glow: rgba(102, 217, 173, 0.15);
+  --accent-teal: #c47d43; /* Map Copper to secondary accent */
+  --accent-teal-glow: rgba(196, 125, 67, 0.15);
+  --accent-orange: #aaf2d0; /* Strong light mint accent */
+  
+  --border-color: rgba(43, 56, 62, 0.5);
+  --border-color-hover: rgba(102, 217, 173, 0.4);
+  --border-teal-hover: rgba(196, 125, 67, 0.4);
+  
+  --text-primary: #f5f1e8; /* Warm sand */
+  --text-secondary: #b8c3c4; /* Cool grayish-blue */
+  --text-muted: #738487;
+
+  /* Dynamic shadows and glows */
+  --glow-1: rgba(196, 125, 67, 0.08); /* Copper radial glow */
+  --glow-2: rgba(102, 217, 173, 0.08); /* Mint radial glow */
+  --btn-gradient-start: #66d9ad;
+  --btn-gradient-end: #3ebf8e;
+  --btn-shadow: 0 8px 25px rgba(102, 217, 173, 0.2);
+  --card-glow-border: rgba(102, 217, 173, 0.3);
+
+  /* Status Badges */
+  --status-live-bg: rgba(196, 125, 67, 0.15);
+  --status-live-text: var(--accent-teal);
+  --status-live-border: rgba(196, 125, 67, 0.3);
+
+  --status-beta-bg: rgba(102, 217, 173, 0.15);
+  --status-beta-text: var(--accent-purple);
+  --status-beta-border: rgba(102, 217, 173, 0.3);
+
+  --status-dev-bg: rgba(170, 242, 208, 0.15);
+  --status-dev-text: var(--accent-orange);
+  --status-dev-border: rgba(170, 242, 208, 0.3);
+}
+
+[data-theme="cyber"] {
   /* Colors */
   --bg-primary: hsl(240, 16%, 5%);
   --bg-secondary: hsl(240, 16%, 8%);
   --bg-card: hsla(240, 16%, 12%, 0.5);
   --bg-card-hover: hsla(240, 16%, 16%, 0.7);
   --bg-input: hsla(240, 16%, 6%, 0.8);
+  --bg-header: hsla(240, 16%, 5%, 0.7);
   
   --accent-purple: hsl(265, 85%, 60%);
   --accent-purple-glow: hsla(265, 85%, 60%, 0.15);
@@ -20,8 +66,80 @@
   --text-primary: hsl(0, 0%, 96%);
   --text-secondary: hsl(240, 10%, 75%);
   --text-muted: hsl(240, 6%, 55%);
+
+  /* Dynamic shadows and glows */
+  --glow-1: hsla(265, 85%, 60%, 0.08);
+  --glow-2: hsla(175, 85%, 45%, 0.08);
+  --btn-gradient-start: var(--accent-purple);
+  --btn-gradient-end: hsl(265, 85%, 50%);
+  --btn-shadow: 0 8px 25px hsla(265, 85%, 60%, 0.3);
+  --card-glow-border: hsla(265, 85%, 60%, 0.3);
+
+  /* Status Badges */
+  --status-live-bg: hsla(175, 85%, 45%, 0.15);
+  --status-live-text: var(--accent-teal);
+  --status-live-border: hsla(175, 85%, 45%, 0.3);
+
+  --status-beta-bg: hsla(25, 95%, 55%, 0.15);
+  --status-beta-text: var(--accent-orange);
+  --status-beta-border: hsla(25, 95%, 55%, 0.3);
+
+  --status-dev-bg: hsla(265, 85%, 60%, 0.15);
+  --status-dev-text: var(--accent-purple);
+  --status-dev-border: hsla(265, 85%, 60%, 0.3);
+}
+
+[data-theme="hybrid"] {
+  /* Colors */
+  --bg-primary: #08070d; /* Indigo space dark */
+  --bg-secondary: #110f1b;
+  --bg-card: rgba(25, 22, 38, 0.5);
+  --bg-card-hover: rgba(33, 29, 50, 0.7);
+  --bg-input: rgba(17, 15, 27, 0.8);
+  --bg-header: rgba(8, 7, 13, 0.7);
   
-  /* Fonts */
+  --accent-purple: hsl(265, 85%, 60%); /* Keep brand Purple */
+  --accent-purple-glow: hsla(265, 85%, 60%, 0.15);
+  --accent-teal: #66d9ad; /* Blend in Mint Green as secondary accent */
+  --accent-teal-glow: rgba(102, 217, 173, 0.15);
+  --accent-orange: #c47d43; /* Copper highlights */
+  
+  --border-color: rgba(56, 43, 80, 0.5);
+  --border-color-hover: hsla(265, 85%, 60%, 0.4);
+  --border-teal-hover: rgba(102, 217, 173, 0.4);
+  
+  --text-primary: #f5f1e8; /* Warm sand */
+  --text-secondary: hsl(240, 10%, 75%);
+  --text-muted: hsl(240, 6%, 55%);
+
+  /* Dynamic shadows and glows */
+  --glow-1: hsla(265, 85%, 60%, 0.08); /* Purple radial glow */
+  --glow-2: rgba(102, 217, 173, 0.08); /* Mint radial glow */
+  --btn-gradient-start: hsl(265, 85%, 60%);
+  --btn-gradient-end: #66d9ad; /* Purple-to-mint gradient! */
+  --btn-shadow: 0 8px 25px hsla(265, 85%, 60%, 0.25);
+  --card-glow-border: rgba(102, 217, 173, 0.3);
+
+  /* Status Badges */
+  --status-live-bg: rgba(102, 217, 173, 0.15);
+  --status-live-text: var(--accent-teal);
+  --status-live-border: rgba(102, 217, 173, 0.3);
+
+  --status-beta-bg: rgba(196, 125, 67, 0.15);
+  --status-beta-text: var(--accent-orange);
+  --status-beta-border: rgba(196, 125, 67, 0.3);
+
+  --status-dev-bg: hsla(265, 85%, 60%, 0.15);
+  --status-dev-text: var(--accent-purple);
+  --status-dev-border: hsla(265, 85%, 60%, 0.3);
+}
+
+/* Enable smooth transitions when changing themes */
+body, header, .page-background, .product-card, .cta-button, .nav-link, .status-badge, .footer-wrapper, input, textarea, button {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+:root {
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   
@@ -88,8 +206,8 @@ button, input, textarea {
   height: 100vh;
   z-index: -1;
   background: 
-    radial-gradient(circle at 10% 20%, hsla(265, 85%, 60%, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, hsla(175, 85%, 45%, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 10% 20%, var(--glow-1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--glow-2) 0%, transparent 40%),
     var(--bg-primary);
   pointer-events: none;
 }
@@ -136,7 +254,7 @@ button, input, textarea {
 }
 
 .header-wrapper.scrolled {
-  background-color: hsla(240, 16%, 5%, 0.7);
+  background-color: var(--bg-header);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-color);
@@ -201,7 +319,7 @@ button, input, textarea {
 }
 
 .cta-button {
-  background: linear-gradient(135deg, var(--accent-purple), hsl(265, 85%, 50%));
+  background: linear-gradient(135deg, var(--btn-gradient-start), var(--btn-gradient-end));
   color: var(--text-primary);
   padding: 10px 20px;
   border-radius: var(--radius-sm);
@@ -217,7 +335,7 @@ button, input, textarea {
 
 .cta-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px hsla(265, 85%, 60%, 0.3);
+  box-shadow: var(--btn-shadow);
 }
 
 .cta-button.secondary {
@@ -262,7 +380,7 @@ button, input, textarea {
 .hero-badge {
   background: var(--accent-purple-glow);
   color: var(--accent-purple);
-  border: 1px solid hsla(265, 85%, 60%, 0.3);
+  border: 1px solid var(--card-glow-border);
   padding: 6px 16px;
   border-radius: 100px;
   font-size: 13px;
@@ -413,21 +531,21 @@ button, input, textarea {
 }
 
 .status-badge.live {
-  background: hsla(175, 85%, 45%, 0.15);
-  color: var(--accent-teal);
-  border: 1px solid hsla(175, 85%, 45%, 0.3);
+  background: var(--status-live-bg);
+  color: var(--status-live-text);
+  border: 1px solid var(--status-live-border);
 }
 
 .status-badge.beta {
-  background: hsla(25, 95%, 55%, 0.15);
-  color: var(--accent-orange);
-  border: 1px solid hsla(25, 95%, 55%, 0.3);
+  background: var(--status-beta-bg);
+  color: var(--status-beta-text);
+  border: 1px solid var(--status-beta-border);
 }
 
 .status-badge.development {
-  background: hsla(265, 85%, 60%, 0.15);
-  color: var(--accent-purple);
-  border: 1px solid hsla(265, 85%, 60%, 0.3);
+  background: var(--status-dev-bg);
+  color: var(--status-dev-text);
+  border: 1px solid var(--status-dev-border);
 }
 
 .card-content {
@@ -814,4 +932,91 @@ textarea.form-input {
   .contact-container {
     padding: 32px 20px;
   }
+}
+
+/* Theme Picker Styles */
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+  border-radius: 100px;
+  margin-right: 12px;
+}
+
+.theme-chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+.theme-chip:hover {
+  transform: scale(1.2);
+}
+
+.theme-chip.active {
+  border-color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+.theme-chip.cyber {
+  background: linear-gradient(135deg, hsl(265, 85%, 60%), hsl(175, 85%, 45%));
+}
+
+.theme-chip.pipeline {
+  background: linear-gradient(135deg, #66d9ad, #c47d43);
+}
+
+.theme-chip.hybrid {
+  background: linear-gradient(135deg, hsl(265, 85%, 60%), #66d9ad);
+}
+
+/* Mobile Theme Selector */
+.mobile-theme-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.mobile-theme-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.mobile-theme-options {
+  display: flex;
+  gap: 8px;
+}
+
+.mobile-theme-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.mobile-theme-btn.active {
+  background: var(--bg-secondary);
+  border-color: var(--accent-purple);
+  color: var(--text-primary);
 }

@@ -60,6 +60,14 @@ const PRODUCTS: Product[] = [
 
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState('hero');
+  const [theme, setTheme] = useState<string>(() => {
+    return localStorage.getItem('theme') || 'pipeline';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     const handleObserver = (entries: IntersectionObserverEntry[]) => {
@@ -106,7 +114,7 @@ export const App: React.FC = () => {
     <>
       <div className="page-background"></div>
       
-      <Header activeSection={activeSection} />
+      <Header activeSection={activeSection} theme={theme} setTheme={setTheme} />
 
       <main>
         {/* Hero Section */}
