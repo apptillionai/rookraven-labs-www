@@ -32,7 +32,7 @@ const PRODUCTS: Product[] = [
     pitch: 'Weather wager intelligence comparing raw atmospheric models against betting lines on Kalshi, Polymarket, and Coinbase to locate statistical edges.',
     status: 'Beta',
     tags: ['FastAPI', 'Kalshi API', 'Polymarket', 'Coinbase'],
-    link: 'https://axvyr.rookraven.com',
+    link: 'https://beta.axvyr.com',
     spoke: true,
     icon: Zap
   },
@@ -223,22 +223,12 @@ export const App: React.FC = () => {
       <footer className="footer-wrapper">
         <div className="container footer-container">
           <div className="footer-logo">
-            {/* Minimal Geometric Icon */}
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{ color: 'var(--accent-purple)' }}
-            >
-              <path
-                d="M16 2L30 10L25 25L16 30L7 25L2 10L16 2Z"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <img
+              src="/logo.png"
+              alt="RookRaven Labs Logo"
+              className="logo-icon"
+              style={{ width: '20px', height: '20px', objectFit: 'contain', borderRadius: '3px' }}
+            />
             <span>RookRaven Labs <span>© 2026. All rights reserved.</span></span>
           </div>
 

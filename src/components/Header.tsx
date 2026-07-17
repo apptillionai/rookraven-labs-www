@@ -43,35 +43,12 @@ export const Header: React.FC<HeaderProps> = ({ activeSection }) => {
       <header className={`header-wrapper ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container header-container">
           <a href="#" className="logo-link" onClick={(e) => handleLinkClick(e, 'hero')}>
-            {/* Geometric Neon Raven SVG Logomark */}
-            <svg
+            <img
+              src="/logo.png"
+              alt="RookRaven Labs Logo"
               className="logo-icon"
-              width="28"
-              height="28"
-              viewBox="0 0 32 32"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M16 2L30 10L25 25L16 30L7 25L2 10L16 2Z"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M16 2V30M16 2L2 10M16 2L30 10M16 30L25 25M16 30L7 25"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeOpacity="0.4"
-              />
-              <path
-                d="M16 10L23 16L16 22L9 16L16 10Z"
-                fill="currentColor"
-                fillOpacity="0.2"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </svg>
+              style={{ width: '28px', height: '28px', objectFit: 'contain', borderRadius: '4px' }}
+            />
             <span>RookRaven <span style={{ color: 'var(--accent-teal)' }}>Labs</span></span>
           </a>
 
